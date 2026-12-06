@@ -1,0 +1,23 @@
+name: Build Windows app
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyInstaller
+        run: python -m pip install pyinstaller
+      - name: Build USB-Port-Tweaker.exe
+        run: python -m PyInstaller --onefile --windowed --uac-admin --name USB-Port-Tweaker usb_port_tweaker.py
+      - name: Upload the .exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: USB-Port-Tweaker-Windows
+          path: dist/USB-Port-Tweaker.exe
